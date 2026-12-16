@@ -1,0 +1,199 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    background: #101c2b;
+    color: #fff;
+    font-family: Arial, sans-serif;
+}
+
+#game {
+    position: relative;
+    width: 100vw;
+    max-width: 500px;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    touch-action: none;
+    background: #18384c url("img/winter.svg") center / cover no-repeat;
+}
+
+#player {
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    bottom: 60px;
+    left: calc(50% - 45px);
+    background: url("img/penguin.svg") center / contain no-repeat;
+    z-index: 2;
+}
+
+.item {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background: url("img/cookie.svg") center / contain no-repeat;
+    z-index: 2;
+}
+
+.golden {
+    background-image: url("img/golden.svg");
+}
+
+.snowball {
+    background-image: url("img/snowball.svg");
+}
+
+#hud {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    z-index: 4;
+}
+
+#hud div {
+    flex: 1;
+    background: #102b3de8;
+    border: 1px solid #85b4c3;
+    border-radius: 12px;
+    padding: 8px;
+    text-align: center;
+    font-size: 13px;
+}
+
+#hud span {
+    display: block;
+    font-size: 24px;
+    font-weight: bold;
+    color: #ffd78b;
+}
+
+button {
+    border: 0;
+    border-radius: 12px;
+    padding: 14px 22px;
+    min-height: 48px;
+    background: #f5c46e;
+    color: #26384a;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#musicButton {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    z-index: 6;
+    padding: 8px 12px;
+    min-height: 44px;
+    font-size: 13px;
+    background: #102b3d;
+    color: white;
+    border: 1px solid #85b4c3;
+}
+
+.screen {
+    position: absolute;
+    inset: 0;
+    background: #0c223ac7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    z-index: 5;
+    overflow: auto;
+}
+
+[hidden] {
+    display: none;
+}
+
+.panel {
+    width: 100%;
+    max-width: 380px;
+    max-height: 100%;
+    overflow: auto;
+    background: #15384b;
+    border: 1px solid #85b4c3;
+    border-radius: 24px;
+    padding: clamp(14px, 4vw, 26px);
+    text-align: center;
+    box-shadow: 0 12px 40px #07152599;
+}
+
+.logo {
+    width: clamp(65px, 22vw, 105px);
+}
+
+.subtitle {
+    color: #f5c46e;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(23px, 6vw, 32px);
+    margin: 8px 0;
+    line-height: 1.15;
+}
+
+p {
+    line-height: 1.5;
+    font-size: 15px;
+}
+
+.rules {
+    text-align: left;
+    margin: 12px 0 18px;
+}
+
+.rules div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 0;
+    font-size: 14px;
+}
+
+.rules img {
+    width: 30px;
+    height: 30px;
+}
+
+.panel button {
+    width: 100%;
+}
+
+#finalPoints {
+    font-size: 64px;
+    color: #f5c46e;
+    font-weight: bold;
+    margin: 8px 0 24px;
+}
+
+.popup {
+    position: absolute;
+    z-index: 3;
+    font-size: 24px;
+    font-weight: bold;
+    color: #ffe19a;
+    text-shadow: 0 2px 4px #102b3d;
+    pointer-events: none;
+    animation: popup 0.6s ease-out forwards;
+}
+
+@keyframes popup {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-45px); opacity: 0; }
+}
